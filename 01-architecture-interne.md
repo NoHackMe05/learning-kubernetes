@@ -1,4 +1,4 @@
-# Module 01 — Architecture Interne & Control Plane
+# Module 01 - Architecture Interne & Control Plane
 
 > 🎯 **Objectif** : Comprendre ce qui se passe réellement quand vous exécutez `kubectl apply`, et pourquoi chaque composant existe.
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 1.2 etcd — Le cerveau du cluster
+## 1.2 etcd - Le cerveau du cluster
 
 ### 🔬 Fonctionnement interne
 
@@ -99,7 +99,7 @@ ETCDCTL_API=3 etcdctl snapshot status "${BACKUP_DIR}/etcd-${TIMESTAMP}.db" \
 
 ---
 
-## 1.3 kube-apiserver — La porte d'entrée
+## 1.3 kube-apiserver - La porte d'entrée
 
 ### Flux d'une requête API
 
@@ -164,7 +164,7 @@ spec:
 
 ---
 
-## 1.4 kube-scheduler — L'algorithme de placement
+## 1.4 kube-scheduler - L'algorithme de placement
 
 ### Phases du scheduling
 
@@ -230,7 +230,7 @@ kubectl debug node/<node> -it --image=busybox
 
 ---
 
-## 1.5 Controller Manager — Les boucles de réconciliation
+## 1.5 Controller Manager - Les boucles de réconciliation
 
 ### Pattern Controller (Reconciliation Loop)
 
@@ -271,7 +271,7 @@ kubectl debug node/<node> -it --image=busybox
 
 ---
 
-## 1.6 kubelet — L'agent sur les nœuds
+## 1.6 kubelet - L'agent sur les nœuds
 
 ### Responsabilités
 
@@ -371,7 +371,7 @@ helm install cilium cilium/cilium \
 
 ---
 
-## 1.8 Lab — Introspection du cluster
+## 1.8 Lab - Introspection du cluster
 
 ```bash
 # Lab complet d'exploration de l'architecture

@@ -1,10 +1,10 @@
-# Module 02 — Workloads Avancés
+# Module 02 - Workloads Avancés
 
 > 🎯 **Objectif** : Maîtriser tous les types de workloads Kubernetes, leurs cas d'usage, leurs subtilités et leurs patterns de conception avancés.
 
 ---
 
-## 2.1 StatefulSets — Workloads avec état
+## 2.1 StatefulSets - Workloads avec état
 
 ### Différences fondamentales avec Deployment
 
@@ -103,7 +103,7 @@ spec:
           configMap:
             name: postgresql-config
   
-  # PVC Template — crée un PVC par Pod
+  # PVC Template - crée un PVC par Pod
   volumeClaimTemplates:
     - metadata:
         name: data
@@ -149,7 +149,7 @@ kubectl patch statefulset postgresql \
 
 ---
 
-## 2.2 DaemonSets — Un Pod par nœud
+## 2.2 DaemonSets - Un Pod par nœud
 
 ### Cas d'usage et configuration avancée
 
@@ -234,7 +234,7 @@ kubectl rollout undo daemonset/node-exporter -n monitoring
 
 ---
 
-## 2.3 Jobs & CronJobs — Tâches batch
+## 2.3 Jobs & CronJobs - Tâches batch
 
 ### Job avec stratégies de parallélisme
 
@@ -591,7 +591,7 @@ kubectl describe pdb api-pdb
 
 ---
 
-## 2.9 Lab — Scénarios avancés
+## 2.9 Lab - Scénarios avancés
 
 ```bash
 # Lab 1 : StatefulSet PostgreSQL HA

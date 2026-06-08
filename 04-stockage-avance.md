@@ -1,4 +1,4 @@
-# Module 04 — Stockage Avancé
+# Module 04 - Stockage Avancé
 
 > 🎯 **Objectif** : Maîtriser le cycle de vie complet du stockage Kubernetes, les drivers CSI, les snapshots et les patterns de données pour les workloads stateful.
 
@@ -37,7 +37,7 @@
 
 ---
 
-## 4.2 PersistentVolumes — Cycle de vie
+## 4.2 PersistentVolumes - Cycle de vie
 
 ### Phases d'un PV
 
@@ -60,7 +60,7 @@ spec:
     storage: 100Gi
   
   accessModes:
-    - ReadWriteMany      # RWX — NFS
+    - ReadWriteMany      # RWX - NFS
   
   # Ce qui arrive au PV quand le PVC est supprimé
   persistentVolumeReclaimPolicy: Retain  # Retain | Recycle | Delete
@@ -235,7 +235,7 @@ kubectl rollout restart statefulset/postgresql
 
 ---
 
-## 4.5 CSI — Container Storage Interface
+## 4.5 CSI - Container Storage Interface
 
 ### Architecture d'un driver CSI
 
@@ -371,7 +371,7 @@ kubectl get volumesnapshots -n ${NAMESPACE} \
 
 ```yaml
 volumes:
-  # tmpfs — stockage en RAM (ultra rapide, perdu à la mort du Pod)
+  # tmpfs - stockage en RAM (ultra rapide, perdu à la mort du Pod)
   - name: cache
     emptyDir:
       medium: Memory
@@ -383,7 +383,7 @@ volumes:
       sizeLimit: 1Gi
 ```
 
-### hostPath — Accès au système hôte
+### hostPath - Accès au système hôte
 
 ```yaml
 volumes:
@@ -398,7 +398,7 @@ volumes:
       type: DirectoryOrCreate   # Crée si n'existe pas
 ```
 
-### Projected volumes — Combinaison de sources
+### Projected volumes - Combinaison de sources
 
 ```yaml
 volumes:
@@ -432,7 +432,7 @@ volumes:
 
 ---
 
-## 4.8 Local Volumes — Performance maximale
+## 4.8 Local Volumes - Performance maximale
 
 ```yaml
 # StorageClass pour volumes locaux
@@ -478,7 +478,7 @@ spec:
 
 ---
 
-## 4.9 Rook-Ceph — Stockage distribué
+## 4.9 Rook-Ceph - Stockage distribué
 
 ```bash
 # Installation Rook-Ceph
@@ -522,7 +522,7 @@ kubectl exec -n rook-ceph deploy/rook-ceph-tools -- ceph df
 
 ---
 
-## 4.10 Lab — Scénarios stockage
+## 4.10 Lab - Scénarios stockage
 
 ```bash
 # Lab 1 : Créer un StatefulSet avec expansion de volume

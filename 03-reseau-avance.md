@@ -1,4 +1,4 @@
-# Module 03 — Réseau Avancé
+# Module 03 - Réseau Avancé
 
 > 🎯 **Objectif** : Comprendre en profondeur le modèle réseau Kubernetes, les CNI plugins, les NetworkPolicies et la Gateway API.
 
@@ -15,8 +15,8 @@
 ### Espaces d'adressage
 
 ```
-Cluster CIDR    : 10.244.0.0/16   (Pod IPs — géré par CNI)
-Service CIDR    : 10.96.0.0/12    (ClusterIPs — géré par kube-proxy/Cilium)
+Cluster CIDR    : 10.244.0.0/16   (Pod IPs - géré par CNI)
+Service CIDR    : 10.96.0.0/12    (ClusterIPs - géré par kube-proxy/Cilium)
 Node network    : 192.168.1.0/24  (IPs physiques des nœuds)
 ```
 
@@ -34,7 +34,7 @@ ip netns exec <ns> ss -tlnp
 
 ---
 
-## 3.2 CNI — Container Network Interface
+## 3.2 CNI - Container Network Interface
 
 ### Comparaison des CNI plugins
 
@@ -86,12 +86,12 @@ Pod A (10.244.1.5) → Pod B (10.244.2.8)
 
 ---
 
-## 3.3 Services — Deep Dive
+## 3.3 Services - Deep Dive
 
 ### Types de Services et leur fonctionnement
 
 ```yaml
-# ClusterIP — IP virtuelle interne uniquement
+# ClusterIP - IP virtuelle interne uniquement
 apiVersion: v1
 kind: Service
 metadata:
@@ -106,7 +106,7 @@ spec:
       protocol: TCP
 
 ---
-# NodePort — exposition sur tous les nœuds
+# NodePort - exposition sur tous les nœuds
 apiVersion: v1
 kind: Service
 metadata:
@@ -121,7 +121,7 @@ spec:
       nodePort: 30080    # 30000-32767, si omis → alloué automatiquement
 
 ---
-# LoadBalancer — intégration cloud provider
+# LoadBalancer - intégration cloud provider
 apiVersion: v1
 kind: Service
 metadata:
@@ -143,7 +143,7 @@ spec:
       targetPort: 8443
 
 ---
-# ExternalName — alias DNS vers service externe
+# ExternalName - alias DNS vers service externe
 apiVersion: v1
 kind: Service
 metadata:
@@ -153,7 +153,7 @@ spec:
   externalName: prod-postgres.rds.amazonaws.com
 ```
 
-### EndpointSlices — La mécanique interne
+### EndpointSlices - La mécanique interne
 
 ```bash
 # Les Services utilisent EndpointSlices (depuis k8s 1.21)
@@ -203,7 +203,7 @@ subsets:
 
 ---
 
-## 3.4 NetworkPolicy — Microsegmentation
+## 3.4 NetworkPolicy - Microsegmentation
 
 ### Modèle de sécurité
 
@@ -313,7 +313,7 @@ spec:
 ### Cilium NetworkPolicy L7 (HTTP/gRPC)
 
 ```yaml
-# Cilium uniquement — filtrage au niveau applicatif
+# Cilium uniquement - filtrage au niveau applicatif
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -342,7 +342,7 @@ spec:
 
 ---
 
-## 3.5 Ingress — HTTP Routing
+## 3.5 Ingress - HTTP Routing
 
 ### Ingress NGINX avancé
 
@@ -442,7 +442,7 @@ metadata:
 
 ---
 
-## 3.6 Gateway API — Le successeur d'Ingress
+## 3.6 Gateway API - Le successeur d'Ingress
 
 ### Architecture Gateway API
 
@@ -455,7 +455,7 @@ GatewayClass (Infrastructure admin)
 ```
 
 ```yaml
-# GatewayClass — défini par l'équipe infra
+# GatewayClass - défini par l'équipe infra
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
 metadata:
@@ -464,7 +464,7 @@ spec:
   controllerName: gateway.nginx.org/nginx-gateway-controller
 
 ---
-# Gateway — point d'entrée
+# Gateway - point d'entrée
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -487,7 +487,7 @@ spec:
               gateway-access: "true"
 
 ---
-# HTTPRoute — défini par les équipes applicatives
+# HTTPRoute - défini par les équipes applicatives
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -537,7 +537,7 @@ spec:
 
 ---
 
-## 3.7 Service Mesh — Istio
+## 3.7 Service Mesh - Istio
 
 ### Architecture Istio
 
@@ -634,7 +634,7 @@ spec:
 
 ---
 
-## 3.8 DNS — CoreDNS avancé
+## 3.8 DNS - CoreDNS avancé
 
 ```yaml
 # ConfigMap CoreDNS avec plugins avancés
@@ -701,7 +701,7 @@ kubectl logs -n kube-system -l k8s-app=kube-dns -f | grep "QUERY"
 
 ---
 
-## 3.9 Lab — Réseau avancé
+## 3.9 Lab - Réseau avancé
 
 ```bash
 # Lab 1 : Tracer le flux réseau complet avec Hubble (Cilium)

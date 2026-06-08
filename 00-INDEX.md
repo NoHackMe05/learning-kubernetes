@@ -1,4 +1,4 @@
-# 🚀 Formation Kubernetes Avancée — Index Général
+# 🚀 Formation Kubernetes Avancée - Index Général
 
 > **Public cible** : Ingénieurs DevOps / SRE ayant déjà une bonne maîtrise de Linux, Docker, et des concepts de base Kubernetes (Pods, Services, Deployments).
 > **Objectif** : Maîtriser Kubernetes en production, de l'architecture interne au GitOps en passant par la sécurité, l'observabilité et les workloads avancés.
@@ -48,11 +48,11 @@ brew install kustomize argocd flux
 
 ## 📖 Conventions utilisées
 
-- `# concept` — définition théorique
-- `## lab` — exercice pratique
-- `⚠️` — point d'attention critique production
-- `💡` — best practice
-- `🔬` — deep dive interne
+- `# concept` - définition théorique
+- `## lab` - exercice pratique
+- `⚠️` - point d'attention critique production
+- `💡` - best practice
+- `🔬` - deep dive interne
 
 ---
 

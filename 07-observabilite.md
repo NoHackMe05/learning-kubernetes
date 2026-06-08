@@ -1,6 +1,6 @@
-# Module 07 — Observabilité
+# Module 07 - Observabilité
 
-> 🎯 **Objectif** : Construire un stack d'observabilité complet — métriques, logs, traces — et définir des SLOs actionnables pour les workloads Kubernetes.
+> 🎯 **Objectif** : Construire un stack d'observabilité complet - métriques, logs, traces - et définir des SLOs actionnables pour les workloads Kubernetes.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ---
 
-## 7.2 Prometheus — Stack complète
+## 7.2 Prometheus - Stack complète
 
 ### Installation kube-prometheus-stack
 
@@ -39,7 +39,7 @@ helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack \
   --set grafana.persistence.size=10Gi
 ```
 
-### ServiceMonitor — Scraping applicatif
+### ServiceMonitor - Scraping applicatif
 
 ```yaml
 apiVersion: monitoring.coreos.com/v1
@@ -79,7 +79,7 @@ spec:
           action: drop
 
 ---
-# PodMonitor — pour les pods sans Service
+# PodMonitor - pour les pods sans Service
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
@@ -96,7 +96,7 @@ spec:
       interval: 30s
 ```
 
-### PrometheusRule — Alertes
+### PrometheusRule - Alertes
 
 ```yaml
 apiVersion: monitoring.coreos.com/v1
@@ -157,7 +157,7 @@ spec:
             severity: critical
             slo: availability
           annotations:
-            summary: "Burn rate is too high — SLO at risk"
+            summary: "Burn rate is too high - SLO at risk"
 ```
 
 ### PromQL avancé
@@ -205,7 +205,7 @@ topk(10,
 
 ---
 
-## 7.3 Alertmanager — Routage des alertes
+## 7.3 Alertmanager - Routage des alertes
 
 ```yaml
 # alertmanager.yaml
@@ -271,7 +271,7 @@ inhibit_rules:
 
 ---
 
-## 7.4 Loki — Centralisation des logs
+## 7.4 Loki - Centralisation des logs
 
 ### Architecture Loki
 
@@ -288,7 +288,7 @@ helm install loki grafana/loki-stack \
 ### Configuration Promtail
 
 ```yaml
-# DaemonSet Promtail — collecte tous les logs des nœuds
+# DaemonSet Promtail - collecte tous les logs des nœuds
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -348,7 +348,7 @@ data:
             target_label: app
 ```
 
-### LogQL — Requêtes Loki
+### LogQL - Requêtes Loki
 
 ```bash
 # Logs d'un namespace avec filtrage
@@ -388,7 +388,7 @@ helm install opentelemetry-operator open-telemetry/opentelemetry-operator \
 ```
 
 ```yaml
-# Collector OTel — pipeline de télémétrie
+# Collector OTel - pipeline de télémétrie
 apiVersion: opentelemetry.io/v1alpha1
 kind: OpenTelemetryCollector
 metadata:
@@ -495,7 +495,7 @@ metadata:
 
 ---
 
-## 7.6 SLOs — Service Level Objectives
+## 7.6 SLOs - Service Level Objectives
 
 ### Définition et calcul
 
@@ -577,7 +577,7 @@ rules:
 
 ---
 
-## 7.7 Grafana — Dashboards
+## 7.7 Grafana - Dashboards
 
 ### Dashboard as Code
 
@@ -628,7 +628,7 @@ curl -X POST \
 
 ---
 
-## 7.8 Lab — Stack d'observabilité complète
+## 7.8 Lab - Stack d'observabilité complète
 
 ```bash
 # Lab 1 : Déployer la stack complète

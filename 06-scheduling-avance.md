@@ -1,4 +1,4 @@
-# Module 06 — Scheduling & Resource Management
+# Module 06 - Scheduling & Resource Management
 
 > 🎯 **Objectif** : Contrôler finement le placement des Pods, gérer les ressources au niveau cluster, et configurer l'autoscaling multi-dimensionnel.
 
@@ -50,9 +50,9 @@ spec:
 |-------|---------------|-----------------|
 | `node.kubernetes.io/not-ready:NoExecute` | Nœud pas prêt | kubelet, DaemonSets |
 | `node.kubernetes.io/unreachable:NoExecute` | Nœud injoignable | kubelet, DaemonSets |
-| `node.kubernetes.io/disk-pressure:NoSchedule` | Disque plein | — |
-| `node.kubernetes.io/memory-pressure:NoSchedule` | RAM faible | — |
-| `node.kubernetes.io/pid-pressure:NoSchedule` | PIDs épuisés | — |
+| `node.kubernetes.io/disk-pressure:NoSchedule` | Disque plein | - |
+| `node.kubernetes.io/memory-pressure:NoSchedule` | RAM faible | - |
+| `node.kubernetes.io/pid-pressure:NoSchedule` | PIDs épuisés | - |
 | `node-role.kubernetes.io/control-plane:NoSchedule` | Nœud master | DaemonSets systèmes |
 
 ---
@@ -208,7 +208,7 @@ resources:
 
 ## 6.4 LimitRange & ResourceQuota
 
-### LimitRange — Valeurs par défaut et contraintes
+### LimitRange - Valeurs par défaut et contraintes
 
 ```yaml
 apiVersion: v1
@@ -250,7 +250,7 @@ spec:
         storage: "1Gi"
 ```
 
-### ResourceQuota — Budget par namespace
+### ResourceQuota - Budget par namespace
 
 ```yaml
 apiVersion: v1
@@ -331,7 +331,7 @@ spec:
 
 ---
 
-## 6.6 HPA — Horizontal Pod Autoscaler
+## 6.6 HPA - Horizontal Pod Autoscaler
 
 ### HPA avancé (multi-métriques)
 
@@ -424,7 +424,7 @@ kubectl get hpa api-hpa -o jsonpath='{.status.currentMetrics}'
 
 ---
 
-## 6.7 VPA — Vertical Pod Autoscaler
+## 6.7 VPA - Vertical Pod Autoscaler
 
 ```bash
 # Installation VPA
@@ -482,7 +482,7 @@ spec:
 
 ---
 
-## 6.8 KEDA — Kubernetes Event-Driven Autoscaling
+## 6.8 KEDA - Kubernetes Event-Driven Autoscaling
 
 ```bash
 # Installation KEDA
@@ -596,7 +596,7 @@ spec:
             - --nodes=1:20:eks-workers-group
 ```
 
-### Karpenter — Alternative moderne (AWS)
+### Karpenter - Alternative moderne (AWS)
 
 ```yaml
 # NodePool Karpenter
@@ -659,7 +659,7 @@ spec:
 
 ---
 
-## 6.10 Lab — Scheduling avancé
+## 6.10 Lab - Scheduling avancé
 
 ```bash
 # Lab 1 : Tester les priorités et préemption

@@ -1,10 +1,10 @@
-# Module 05 — Sécurité Kubernetes
+# Module 05 - Sécurité Kubernetes
 
 > 🎯 **Objectif** : Implémenter une posture de sécurité complète : RBAC, Pod Security, secrets management, supply chain, runtime security et conformité.
 
 ---
 
-## 5.1 RBAC — Role-Based Access Control
+## 5.1 RBAC - Role-Based Access Control
 
 ### Modèle RBAC
 
@@ -233,7 +233,7 @@ spec:
 
 ---
 
-## 5.3 OPA Gatekeeper — Policy as Code
+## 5.3 OPA Gatekeeper - Policy as Code
 
 ### Architecture
 
@@ -388,7 +388,7 @@ spec:
 ### Encryption at rest pour etcd
 
 ```yaml
-# EncryptionConfiguration — à passer à kube-apiserver
+# EncryptionConfiguration - à passer à kube-apiserver
 apiVersion: apiserver.config.k8s.io/v1
 kind: EncryptionConfiguration
 resources:
@@ -561,7 +561,7 @@ spec:
 
 ---
 
-## 5.6 Runtime Security — Falco
+## 5.6 Runtime Security - Falco
 
 ### Installation et règles
 
@@ -714,7 +714,7 @@ spec:
 
 ---
 
-## 5.9 Lab — Security Hardening
+## 5.9 Lab - Security Hardening
 
 ```bash
 # Lab 1 : RBAC audit complet

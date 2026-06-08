@@ -1,10 +1,10 @@
-# Module 08 — GitOps & CI/CD
+# Module 08 - GitOps & CI/CD
 
 > 🎯 **Objectif** : Maîtriser les outils de templating (Helm, Kustomize), implémenter le GitOps avec ArgoCD/Flux et orchestrer des déploiements progressifs.
 
 ---
 
-## 8.1 Helm — Gestion avancée des charts
+## 8.1 Helm - Gestion avancée des charts
 
 ### Structure d'un chart professionnel
 
@@ -60,11 +60,11 @@ dependencies:
     condition: redis.enabled
 ```
 
-### _helpers.tpl — Fonctions avancées
+### _helpers.tpl - Fonctions avancées
 
 ```go
 {{/*
-Expand the name of the chart — convention standard
+Expand the name of the chart - convention standard
 */}}
 {{- define "myapp.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
@@ -84,7 +84,7 @@ app.kubernetes.io/part-of: {{ .Values.global.applicationName | default .Chart.Na
 {{- end }}
 
 {{/*
-Selector labels — stables, ne jamais changer après déploiement
+Selector labels - stables, ne jamais changer après déploiement
 */}}
 {{- define "myapp.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "myapp.name" . }}
@@ -92,7 +92,7 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
-Merge des ressources avec les defaults — pattern avancé
+Merge des ressources avec les defaults - pattern avancé
 */}}
 {{- define "myapp.resources" -}}
 {{- $defaults := dict "requests" (dict "cpu" "100m" "memory" "128Mi") "limits" (dict "cpu" "500m" "memory" "512Mi") }}
@@ -179,7 +179,7 @@ postgresql:
 # ← Schéma de validation
 ```
 
-### values.schema.json — Validation des valeurs
+### values.schema.json - Validation des valeurs
 
 ```json
 {
@@ -256,7 +256,7 @@ helm push mychart-1.4.2.tgz oci://registry.internal.com/helm-charts
 
 ---
 
-## 8.2 Kustomize — Patches déclaratifs
+## 8.2 Kustomize - Patches déclaratifs
 
 ### Structure de répertoires
 
@@ -379,7 +379,7 @@ replicas:
   - name: api
     count: 5
 
-# Components (Kustomize 4.1+) — réutilisabilité
+# Components (Kustomize 4.1+) - réutilisabilité
 components:
   - ../../components/monitoring
   - ../../components/security-hardening
@@ -400,7 +400,7 @@ kubectl kustomize overlays/production
 
 ---
 
-## 8.3 ArgoCD — GitOps Pull
+## 8.3 ArgoCD - GitOps Pull
 
 ### Architecture ArgoCD
 
@@ -516,7 +516,7 @@ spec:
         - /secrets
 ```
 
-### AppProject — Multi-tenancy
+### AppProject - Multi-tenancy
 
 ```yaml
 apiVersion: argoproj.io/v1alpha1
@@ -556,7 +556,7 @@ spec:
         - myorg:developers
 ```
 
-### ApplicationSet — Génération dynamique
+### ApplicationSet - Génération dynamique
 
 ```yaml
 # Déployer sur plusieurs clusters depuis un seul manifest
@@ -626,7 +626,7 @@ spec:
 
 ---
 
-## 8.4 Flux — Alternative GitOps
+## 8.4 Flux - Alternative GitOps
 
 ```bash
 # Bootstrap Flux sur un cluster
@@ -639,7 +639,7 @@ flux bootstrap github \
 ```
 
 ```yaml
-# GitRepository — source
+# GitRepository - source
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
@@ -680,7 +680,7 @@ spec:
         name: cluster-vars
 
 ---
-# ImageRepository + ImagePolicy — mise à jour auto des images
+# ImageRepository + ImagePolicy - mise à jour auto des images
 apiVersion: image.toolkit.fluxcd.io/v1beta2
 kind: ImageRepository
 metadata:
@@ -704,7 +704,7 @@ spec:
       range: ">=2.0.0 <3.0.0"
 
 ---
-# ImageUpdateAutomation — commit automatique dans Git
+# ImageUpdateAutomation - commit automatique dans Git
 apiVersion: image.toolkit.fluxcd.io/v1beta2
 kind: ImageUpdateAutomation
 metadata:
@@ -732,7 +732,7 @@ spec:
 
 ---
 
-## 8.5 Progressive Delivery — Argo Rollouts
+## 8.5 Progressive Delivery - Argo Rollouts
 
 ```bash
 # Installation
@@ -806,7 +806,7 @@ spec:
       progressDeadlineSeconds: 3600
 
 ---
-# AnalysisTemplate — critères de succès
+# AnalysisTemplate - critères de succès
 apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
@@ -865,7 +865,7 @@ kubectl argo rollouts set image api api=registry.internal.com/myapp/api:v2.2.0
 
 ---
 
-## 8.6 Lab — Pipeline GitOps complet
+## 8.6 Lab - Pipeline GitOps complet
 
 ```bash
 # Lab 1 : Helm chart avec tests

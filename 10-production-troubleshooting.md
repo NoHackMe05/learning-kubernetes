@@ -1,4 +1,4 @@
-# Module 10 — Production & Troubleshooting
+# Module 10 - Production & Troubleshooting
 
 > 🎯 **Objectif** : Opérer un cluster Kubernetes en production avec une haute disponibilité, des procédures de disaster recovery éprouvées et une méthodologie de diagnostic structurée.
 
@@ -145,7 +145,7 @@ kubectl get pods -A
 ETCDCTL_API=3 etcdctl endpoint health [...]
 ```
 
-### Velero — Backup applicatif
+### Velero - Backup applicatif
 
 ```bash
 # Installation Velero (AWS S3)
@@ -265,7 +265,7 @@ kubectl uncordon worker-1
 5. PRÉVENIR   → Comment éviter la récidive ?
 ```
 
-### Arbre de décision — Pod Pending
+### Arbre de décision - Pod Pending
 
 ```bash
 # Pod reste en Pending ?
@@ -303,7 +303,7 @@ kubectl get pv   # PV disponible ?
 kubectl get pods -n kube-system | grep scheduler
 ```
 
-### Arbre de décision — Pod CrashLoopBackOff
+### Arbre de décision - Pod CrashLoopBackOff
 
 ```bash
 # Pod en CrashLoopBackOff
@@ -340,7 +340,7 @@ kubectl run debug-pod \
 kubectl exec -it debug-pod -- /bin/sh
 ```
 
-### Arbre de décision — Service inaccessible
+### Arbre de décision - Service inaccessible
 
 ```bash
 # Service ne répond pas
@@ -376,7 +376,7 @@ kubectl port-forward pod/<pod> 8080:8080
 curl http://localhost:8080/health
 ```
 
-### Arbre de décision — Nœud NotReady
+### Arbre de décision - Nœud NotReady
 
 ```bash
 # Nœud en NotReady
@@ -584,7 +584,7 @@ kubectl get --raw /metrics | grep apiserver_longrunning_requests
 
 ---
 
-## 10.7 Runbooks — Scénarios fréquents
+## 10.7 Runbooks - Scénarios fréquents
 
 ### Runbook : OOMKill en cascade
 
@@ -685,7 +685,7 @@ kubectl create secret docker-registry dockerhub-creds \
 ## 10.8 GitOps pour les Runbooks
 
 ```yaml
-# Runbook as Code — versionné dans Git
+# Runbook as Code - versionné dans Git
 # runbooks/oomkill.yaml
 apiVersion: v1
 kind: ConfigMap
@@ -770,7 +770,7 @@ data:
 
 ---
 
-## 10.10 Lab Final — Simulation d'incident
+## 10.10 Lab Final - Simulation d'incident
 
 ```bash
 # Lab : Incident Production - Investigation complète

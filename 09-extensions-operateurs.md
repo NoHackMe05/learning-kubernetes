@@ -1,4 +1,4 @@
-# Module 09 — Extensions & Opérateurs
+# Module 09 - Extensions & Opérateurs
 
 > 🎯 **Objectif** : Étendre Kubernetes avec des CRDs, des Admission Webhooks et des Opérateurs pour automatiser les opérations complexes.
 
@@ -193,10 +193,10 @@ kubectl apply -f pod.yaml
 5. etcd persistence
 ```
 
-### MutatingWebhook — Injection de sidecar
+### MutatingWebhook - Injection de sidecar
 
 ```go
-// main.go — Webhook server en Go
+// main.go - Webhook server en Go
 package main
 
 import (
@@ -341,7 +341,7 @@ spec:
     kind: ClusterIssuer
 ```
 
-### ValidatingWebhook — Vérification de conformité
+### ValidatingWebhook - Vérification de conformité
 
 ```yaml
 apiVersion: admissionregistration.k8s.io/v1
@@ -368,7 +368,7 @@ webhooks:
 
 ---
 
-## 9.3 Operator Pattern — Théorie
+## 9.3 Operator Pattern - Théorie
 
 ### Niveaux de maturité d'un Opérateur
 
@@ -552,7 +552,7 @@ operator-sdk run bundle registry.internal.com/myplatform-bundle:v0.1.0
 ### Controller avec Python (kopf)
 
 ```python
-# operator.py — Opérateur Python avec kopf
+# operator.py - Opérateur Python avec kopf
 import kopf
 import kubernetes
 import logging
@@ -674,7 +674,7 @@ kubectl apply -f deploy/operator-deployment.yaml
 
 ---
 
-## 9.6 CEL — Common Expression Language
+## 9.6 CEL - Common Expression Language
 
 ```yaml
 # Validation CEL dans les CRDs (k8s 1.25+)
@@ -732,7 +732,7 @@ spec:
 
 ---
 
-## 9.7 Lab — Créer un opérateur simple
+## 9.7 Lab - Créer un opérateur simple
 
 ```bash
 # Lab 1 : CRD + RBAC minimal
